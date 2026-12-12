@@ -2,6 +2,12 @@
 
 用真实帧差算法消除视频的静态视觉信息，提取物体运动、光影变化、云层流动、水面波纹、植物摆动等动态信息，转换为具有艺术表现力的视频。不是文生视频模拟——每一像素都来自原视频的真实帧间变化。
 
+![《济南的弧度》黑底银白运动版](assets/jinan-silver.jpg)
+
+| 气球 · 黑底银白粒子 | RGB 时间通道分离（合成测试） |
+|---|---|
+| ![气球银白粒子](assets/balloons-silver.jpg) | ![RGB 时间分离](assets/rgb-time-split.png) |
+
 ## 原理
 
 设当前帧 F(t)、延迟帧 F(t−d)：
@@ -14,8 +20,10 @@
 ## 安装
 
 ```bash
-python3 -m venv ~/workspace/.venvs/motion
-~/workspace/.venvs/motion/bin/pip install -r requirements.txt
+git clone https://github.com/lixuan5201314/motion-extraction.git
+cd motion-extraction
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
 另需系统 `ffmpeg`（输出转 H.264、复制音轨）。
@@ -23,9 +31,9 @@ python3 -m venv ~/workspace/.venvs/motion
 ## 快速开始
 
 ```bash
-PY=~/workspace/.venvs/motion/bin/python
-S=~/workspace/custom-skills/motion-extraction/scripts/motion_extraction.py
-A=~/workspace/custom-skills/motion-extraction/scripts/analyze_video.py
+PY=.venv/bin/python
+S=scripts/motion_extraction.py
+A=scripts/analyze_video.py
 
 $PY $A video.mp4                      # 1. 分析：镜头/运动/切镜/推荐参数 (JSON)
 $PY $S video.mp4 --auto               # 2. 自动参数处理
@@ -74,6 +82,8 @@ motion-extraction/
 ├── requirements.txt          依赖
 ├── scripts/
 │   ├── motion_extraction.py  核心处理（八模式）
-│   └── analyze_video.py      视频分析与参数推荐
+│   ├── analyze_video.py      视频分析与参数推荐
+│   └── test_motion_extraction.py  合成视频验收测试
+├── assets/                   README 示例帧
 └── outputs/                  输出目录
 ```
